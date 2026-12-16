@@ -1,0 +1,8 @@
+selenium
+undetected-chromedriver
+openpyxl
+requests
+psutil
+pywin32
+truststore
+pywebview

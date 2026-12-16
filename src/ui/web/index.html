@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descarga de Facturas - Servicios Públicos</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="logo">&#9889;</div>
+    <div class="titles">
+      <div class="overline">Automatización contable</div>
+      <h1>Descarga de facturas de servicios públicos</h1>
+    </div>
+    <button class="btn secondary" id="open-credentials">Credenciales</button>
+  </header>
+
+  <main>
+    <section class="card" id="master-card">
+      <div class="card-head">
+        <h2>Maestra</h2>
+        <span class="spinner" id="master-spinner" hidden></span>
+        <span class="muted" id="master-loading" hidden>Cargando maestra...</span>
+      </div>
+      <div class="banner error" id="master-error" hidden></div>
+      <div class="kv">
+        <span class="muted">Archivo</span><span class="path" id="master-path">-</span>
+        <span class="muted">Actualizado</span><span id="master-modified">-</span>
+        <span class="muted">Contratos</span><span id="master-total">-</span>
+      </div>
+      <div class="actions">
+        <button class="btn secondary" id="change-master">Cambiar archivo...</button>
+        <button class="btn secondary" id="reload-master">Recargar</button>
+      </div>
+    </section>
+
+    <section class="card" id="provider-card">
+      <div class="card-head"><h2>Comercializadora</h2></div>
+      <div class="providers" id="providers"></div>
+      <div class="selectors">
+        <label class="field">
+          <span class="muted">Contrato</span>
+          <select id="contract" disabled></select>
+        </label>
+        <label class="field" id="period-field" hidden>
+          <span class="muted">Periodo</span>
+          <input type="month" id="period">
+        </label>
+      </div>
+      <div class="scope" id="scope-box" hidden>
+        <div class="muted" id="scope-title"></div>
+        <label class="radio"><input type="radio" name="scope" value="portal" checked><span>Todas las cuentas del portal</span></label>
+        <label class="radio"><input type="radio" name="scope" value="master"><span id="scope-master-label"></span></label>
+        <div class="banner warn" id="scope-note" hidden></div>
+      </div>
+      <div class="note" id="period-note" hidden>EnerBit descarga la última factura disponible de cada cuenta (busca hasta 3 meses atrás). Las facturas con valor en cero no se descargan.</div>
+      <div class="cred-lines" id="cred-lines" hidden></div>
+      <div class="banner warn" id="provider-warning" hidden></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Salida</h2></div>
+      <div class="kv">
+        <span class="muted">Carpeta</span><span class="path" id="output-dir">-</span>
+      </div>
+      <div class="actions">
+        <button class="btn secondary" id="change-output">Cambiar...</button>
+        <span class="spacer"></span>
+        <button class="btn secondary" id="open-folder">Abrir carpeta</button>
+        <button class="btn danger" id="stop" disabled>Detener</button>
+        <button class="btn primary" id="download" disabled>Descargar</button>
+      </div>
+    </section>
+
+    <section class="card" id="progress-card">
+      <div class="card-head">
+        <h2>Progreso</h2>
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text" class="muted">En espera</span>
+      </div>
+      <div class="pbar" id="pbar"><i></i></div>
+      <div class="log" id="log"></div>
+      <div class="result" id="result" hidden>
+        <table class="res-table" id="res-table"></table>
+        <div class="counts" id="counts"></div>
+        <button class="btn secondary" id="open-summary" hidden>Abrir resumen</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="card-head">
+      <h2 id="modal-title">Credenciales</h2>
+      <span class="spacer"></span>
+      <button class="icon-btn" id="close-credentials" title="Cerrar">&times;</button>
+    </div>
+    <div class="cred-list" id="cred-list"></div>
+    <form id="cred-form" autocomplete="off">
+      <div class="form-title" id="cred-form-title">Seleccione una clave</div>
+      <label class="field">
+        <span class="muted">Usuario</span>
+        <input type="text" id="cred-user" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="field">
+        <span class="muted">Contraseña</span>
+        <input type="password" id="cred-pass" autocomplete="new-password">
+      </label>
+      <div class="banner" id="cred-message" hidden></div>
+      <div class="actions">
+        <button type="button" class="btn danger" id="cred-delete">Borrar</button>
+        <span class="spacer"></span>
+        <button type="submit" class="btn primary" id="cred-save">Guardar</button>
+      </div>
+    </form>
+    <div class="import-box">
+      <div class="muted">Copia las credenciales que ya usan los bots anteriores al Administrador de credenciales de Windows.</div>
+      <div class="confirm" id="import-confirm" hidden>
+        <span>Esto leerá las credenciales de los bots anteriores y las guardará, reemplazando las existentes. ¿Continuar?</span>
+        <button class="btn primary" id="import-yes">Sí, importar</button>
+        <button class="btn secondary" id="import-no">Cancelar</button>
+      </div>
+      <button class="btn secondary" id="import-legacy">Importar desde bots anteriores</button>
+      <div class="banner" id="import-result" hidden></div>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
